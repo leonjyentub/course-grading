@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Course Grading{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 4rem auto;">
+    <div class="card">
+        <h2 style="margin-top: 0; color: var(--primary-color);">Student Register</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}"
+                    id="{{ field.id_for_label }}" class="form-control">
+                {% if field.help_text %}
+                <div style="color: var(--text-muted); font-size: 0.75rem;">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                <div style="color: var(--danger-color); font-size: 0.875rem;">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Register</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+            Already have an account? <a href="{% url 'accounts:login' %}"
+                style="color: var(--primary-color); text-decoration: none;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

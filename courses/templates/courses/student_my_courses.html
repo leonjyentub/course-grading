@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}My Courses - Course Grading{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="color: var(--primary-color); margin: 0;">My Enrolled Courses</h1>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Code</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Course Name</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Teacher</th>
+                <th style="padding: 1rem; text-align: right; color: var(--text-muted);">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 1rem; font-weight: 600;">{{ enrollment.course.code }}</td>
+                <td style="padding: 1rem;">{{ enrollment.course.name }}</td>
+                <td style="padding: 1rem;">{{
+                    enrollment.course.teacher.display_name|default:enrollment.course.teacher.username }}</td>
+                <td style="padding: 1rem; text-align: right;">
+                    <a href="{% url 'courses:drop_course' enrollment.id %}" class="btn"
+                        style="padding: 0.4rem 1rem; border: 1px solid var(--danger-color); color: var(--danger-color);"
+                        onclick="return confirm('Are you sure you want to drop this course?')">Drop</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    You are not enrolled in any courses. <a href="{% url 'courses:student_courses' %}"
+                        style="color: var(--primary-color);">Browse courses</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

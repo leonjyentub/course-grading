@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}My Courses - Course Grading{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="margin: 0; color: var(--primary-color);">My Teaching Courses</h1>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Code</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Course Name</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Students</th>
+                <th style="padding: 1rem; text-align: right; color: var(--text-muted);">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 1rem; font-weight: 600;">{{ course.code }}</td>
+                <td style="padding: 1rem;">{{ course.name }}</td>
+                <td style="padding: 1rem;">{{ course.enrollments.count }}</td>
+                <td style="padding: 1rem; text-align: right;">
+                    <a href="{% url 'courses:course_students' course.id %}" class="nav-link"
+                        style="margin-right: 1rem;">Students</a>
+                    <a href="{% url 'grading:set_policy' course.id %}" class="nav-link"
+                        style="margin-right: 1rem;">Weights</a>
+                    <a href="{% url 'grading:grade_entry' course.id %}" class="btn btn-primary">Grades</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    You are not assigned to any courses yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Grading - {{ course.name }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="{% url 'courses:teacher_courses' %}" style="text-decoration: none; color: var(--text-muted);">&larr;
+            Back</a>
+        <h1 style="margin: 0; color: var(--primary-color);">{{ course.name }} - Grading</h1>
+    </div>
+    <div style="text-align: right; color: var(--text-muted); font-size: 0.875rem;">
+        {% if course.grade_policy %}
+        Weights: Usual {{ course.grade_policy.weight_usual }}% | Mid {{ course.grade_policy.weight_midterm }}% | Final
+        {{ course.grade_policy.weight_final }}%
+        {% else %}
+        <span style="color: var(--danger-color);">Please set weight policy first!</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Student</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Usual</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Midterm</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Final</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted); background: #f3f4f6;">Total</th>
+                <th style="padding: 1rem; text-align: right; color: var(--text-muted);">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <form action="{% url 'grading:update_grade' enrollment.id %}" method="post">
+                    {% csrf_token %}
+                    <td style="padding: 1rem; font-weight: 500;">{{ enrollment.student.display_name }}</td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <input type="number" name="usual" value="{{ enrollment.grade_record.usual_score|default:'' }}"
+                            style="width: 60px; text-align: center; border: 1px solid var(--border-color); padding: 0.25rem;"
+                            min="0" max="100" step="0.1">
+                    </td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <input type="number" name="midterm"
+                            value="{{ enrollment.grade_record.midterm_score|default:'' }}"
+                            style="width: 60px; text-align: center; border: 1px solid var(--border-color); padding: 0.25rem;"
+                            min="0" max="100" step="0.1">
+                    </td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <input type="number" name="final" value="{{ enrollment.grade_record.final_score|default:'' }}"
+                            style="width: 60px; text-align: center; border: 1px solid var(--border-color); padding: 0.25rem;"
+                            min="0" max="100" step="0.1">
+                    </td>
+                    <td style="padding: 1rem; text-align: center; font-weight: 600; background: #f9fafb;">
+                        {{ enrollment.grade_record.total_score|default:"-" }}
+                    </td>
+                    <td style="padding: 1rem; text-align: right;">
+                        <button type="submit" class="btn btn-primary"
+                            style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Update</button>
+                    </td>
+                </form>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    No students to grade.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

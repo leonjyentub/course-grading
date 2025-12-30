@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Course Grading{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="card">
+        <h2 style="margin-top: 0; color: var(--primary-color);">My Profile</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div style="text-align: center; margin-bottom: 2rem;">
+                {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="Avatar"
+                    style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                {% else %}
+                <div
+                    style="width: 100px; height: 100px; border-radius: 50%; background: #e5e7eb; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; color: #9ca3af;">
+                    {{ user.username|first|upper }}
+                </div>
+                {% endif %}
+            </div>
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div style="color: var(--danger-color); font-size: 0.875rem;">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{% url 'accounts:password_change' %}" class="btn"
+                    style="border: 1px solid var(--border-color); color: var(--text-muted);">Change Password</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

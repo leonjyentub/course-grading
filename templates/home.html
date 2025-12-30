@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - Course Grading System{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 5rem;">
+    <h1 style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">Course Grading System</h1>
+    <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem;">
+        A simple and efficient way for teachers to manage grades and students to track their progress.
+    </p>
+
+    {% if not user.is_authenticated %}
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary"
+            style="padding: 1rem 2rem; font-size: 1.1rem;">Get Started as Student</a>
+        <a href="{% url 'accounts:login' %}" class="btn"
+            style="border: 1px solid var(--border-color); padding: 1rem 2rem; font-size: 1.1rem;">Login</a>
+    </div>
+    {% else %}
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        {% if user.role == 'TEACHER' %}
+        <a href="{% url 'courses:teacher_courses' %}" class="btn btn-primary"
+            style="padding: 1rem 2rem; font-size: 1.1rem;">Manage My Courses</a>
+        {% elif user.role == 'STUDENT' %}
+        <a href="{% url 'courses:student_courses' %}" class="btn btn-primary"
+            style="padding: 1rem 2rem; font-size: 1.1rem;">Browse Courses</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

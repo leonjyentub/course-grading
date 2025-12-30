@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Grade Policy - {{ course.name }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 2rem auto;">
+    <div class="card">
+        <h2 style="margin-top: 0; color: var(--primary-color);">Grade Weights</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Configure how scores are weighted for <strong>{{
+                object.course.name }}</strong>. The total must equal 100.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {{ form.non_field_errors.0 }}
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }} (%)</label>
+                {{ field }}
+                {% if field.errors %}
+                <div style="color: var(--danger-color); font-size: 0.875rem;">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Save Policy</button>
+                <a href="{% url 'courses:teacher_courses' %}" class="btn"
+                    style="border: 1px solid var(--border-color); color: var(--text-muted);">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

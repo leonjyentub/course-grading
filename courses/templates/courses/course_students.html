@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Students - {{ course.name }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+    <a href="{% url 'courses:teacher_courses' %}" style="text-decoration: none; color: var(--text-muted);">&larr;
+        Back</a>
+    <h1 style="margin: 0; color: var(--primary-color);">{{ course.name }} - Enrolled Students</h1>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Name</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Username</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Email</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Enrolled At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 1rem; font-weight: 500;">{{ enrollment.student.display_name }}</td>
+                <td style="padding: 1rem;">{{ enrollment.student.username }}</td>
+                <td style="padding: 1rem;">{{ enrollment.student.email }}</td>
+                <td style="padding: 1rem;">{{ enrollment.created_at|date:"Y-m-d" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    No students are currently enrolled in this course.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

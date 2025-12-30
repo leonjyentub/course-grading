@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Courses - Course Grading{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="color: var(--primary-color); margin: 0;">Available Courses</h1>
+    <p style="color: var(--text-muted);">Browse and enroll in courses for the current semester.</p>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Code</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Course Name</th>
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Teacher</th>
+                <th style="padding: 1rem; text-align: right; color: var(--text-muted);">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 1rem; font-weight: 600;">{{ course.code }}</td>
+                <td style="padding: 1rem;">{{ course.name }}</td>
+                <td style="padding: 1rem;">{{ course.teacher.display_name|default:course.teacher.username }}</td>
+                <td style="padding: 1rem; text-align: right;">
+                    <a href="{% url 'courses:enroll_course' course.id %}" class="btn btn-primary"
+                        style="padding: 0.4rem 1rem;">Enroll</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    All available courses are already in your list.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

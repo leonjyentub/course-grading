@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}My Grades - Course Grading{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="color: var(--primary-color); margin: 0;">My Semester Grades</h1>
+</div>
+
+<div class="card" style="padding: 0;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); background: #f9fafb;">
+                <th style="padding: 1rem; text-align: left; color: var(--text-muted);">Course</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Usual Score</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Midterm Score</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted);">Final Score</th>
+                <th style="padding: 1rem; text-align: center; color: var(--text-muted); background: #f3f4f6;">Total
+                    Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in grade_records %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 1rem;">
+                    <div style="font-weight: 600;">{{ record.enrollment.course.name }}</div>
+                    <div style="font-size: 0.8125rem; color: var(--text-muted);">{{ record.enrollment.course.code }}
+                    </div>
+                </td>
+                <td style="padding: 1rem; text-align: center;">{{ record.usual_score|default:"-" }}</td>
+                <td style="padding: 1rem; text-align: center;">{{ record.midterm_score|default:"-" }}</td>
+                <td style="padding: 1rem; text-align: center;">{{ record.final_score|default:"-" }}</td>
+                <td style="padding: 1rem; text-align: center; font-weight: 600; background: #f9fafb;">
+                    {{ record.total_score|default:"Processing" }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                    No grades recorded yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
